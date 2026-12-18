@@ -1,0 +1,13 @@
+# Core pipeline & validation
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+requests>=2.32.0
+
+# PDF manual extraction (for data/raw/ -> data/curated/)
+pypdf>=5.0.0
+
+# Vector database for local RAG
+chromadb>=0.5.0
+
+# Rich CLI output (optional, scripts fall back gracefully if absent)
+rich>=13.7.0

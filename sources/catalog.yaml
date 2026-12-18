@@ -1,0 +1,585 @@
+# Master Source Catalog for the GMRS & RF Knowledge Base
+# ---------------------------------------------------------------------------
+# Status values:
+#   pending     - Not yet researched/collected
+#   in_progress - Currently being gathered by researcher/scraper model
+#   draft       - Raw content gathered, needs cleanup/verification
+#   verified    - Reviewed, formatted with valid YAML frontmatter, ready for RAG
+#
+# Priority values: P0 (core/must-have), P1 (high), P2 (nice-to-have)
+# ---------------------------------------------------------------------------
+
+metadata:
+  schema_version: "1.0"
+  domain: "GMRS, FRS, Baofeng UV-5R, and General RF Engineering"
+  region_regulatory_baseline: "US FCC 47 CFR Part 95 (GMRS/FRS) & Part 97 (Amateur reference)"
+
+radios:
+  # =========================================================================
+  # SPECIAL FOCUS: BAOFENG UV-5R (Reference Amateur HT commonly owned by GMRS users)
+  # =========================================================================
+  - id: baofeng-uv5r
+    title: "Baofeng UV-5R (Series Reference & Complete Settings Guide)"
+    manufacturer: "Baofeng"
+    radio_class: "handheld_amateur_reference"
+    fcc_part: "Part 97 (Amateur) — NOT FCC Part 95E type-accepted for GMRS transmit"
+    category: "radios/baofeng_uv5r"
+    target_path: "data/curated/radios/baofeng_uv5r/baofeng_uv5r.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "Miklor.com (UV-5R menu definitions, firmware notes, programming guides)"
+      - "Baofeng official UV-5R user manual PDF (baofengradio.com)"
+      - "CHIRP Wiki / chirp.danplanet.com (UV-5R driver, cable troubleshooting, memory layout)"
+      - "FCC OET Equipment Authorization database (search grantee ZP5 / 2AJGM)"
+    must_cover:
+      - "Legal distinction: UV-5R is Part 97 ham radio; transmit on GMRS/FRS is illegal in US (compare directly to Part 95E UV-5G / UV-5G Plus)"
+      - "Complete menu 0-40 reference table (SQL, STEP, TXP, SAVE, VOX, WN, ABR, TDR, BEEP, TOT, R-DCS, R-CTCS, T-DCS, T-CTCS, VOICE, ANI-ID, DTMFST, S-CODE, SC-REV, PTT-ID, PTT-LT, MDF-A/B, BCL, AUTOLK, SFT-D, OFFSET, MEM-CH, DEL-CH, WT-LED, RX-LED, TX-LED, AL-MOD, BAND, TDR-AB, STE, RP-STE, RPT-RL, PONMSG, ROGER, RESET)"
+      - "VFO (Frequency) mode vs MR (Channel) mode switching and saving simplex vs repeater channels manually"
+      - "Dual-band VHF (136-174 MHz) & UHF (400-520 MHz) receiver behavior, front-end overload issues (RDA1846 direct-conversion chip)"
+      - "CHIRP programming workflow, K1 Kenwood 2-pin cable (FTDI vs Prolific counterfeit issue), common pitfalls"
+      - "Power levels (High/Low ~4-5W vs 1W), Wide (25 kHz) vs Narrow (12.5 kHz) bandwidth, antenna connector (SMA-Male on radio / SMA-Female antenna)"
+      - "Spurious emissions considerations and aftermarket antenna upgrades (Nagoya NA-771, Signal Stick)"
+
+  # =========================================================================
+  # TOP 10 MOST POPULAR GMRS HANDHELD RADIOS (HTs)
+  # =========================================================================
+  - id: wouxun-kg935g-plus
+    title: "Wouxun KG-935G Plus"
+    manufacturer: "Wouxun"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/wouxun_kg935g_plus.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "BuyTwoWayRadios.com official KG-935G Plus product page & owner's manual PDF"
+      - "Wouxun CPS software documentation & BetterSafeRadio / MyGMRS forums"
+    must_cover:
+      - "5.5W max TX power, IP66 weather resistance, USB-C charging, dual receive (Area A/B)"
+      - "Full menu tree, repeater programming, custom split CTCSS/DCS tones, tone scan"
+      - "Wideband vs narrowband per-channel config, squelch levels, Priority Channel Scan, NOAA weather alerts"
+      - "Direct-conversion vs superheterodyne note, SMA-Female radio connector, programming software (Wouxun CPS / CHIRP status)"
+
+  - id: wouxun-kguv9g-pro
+    title: "Wouxun KG-UV9G Pro"
+    manufacturer: "Wouxun"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/wouxun_kguv9g_pro.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "BetterSafeRadio.com official KG-UV9G Pro manual & programming charts"
+      - "Wouxun CPS & CHIRP documentation"
+    must_cover:
+      - "Superheterodyne receiver architecture (superior selectivity/rejection vs SoC radios)"
+      - "7-band receive capability (Airband AM, VHF/UHF scanner) with Part 95E GMRS transmit"
+      - "Pre-programmed SHTF/repeater/travel channel layout, menu settings, cross-band receive notes"
+      - "Programming cable, CPS software, power settings, CTCSS/DCS & repeater offset config"
+
+  - id: btech-gmrs-pro
+    title: "BTECH GMRS-PRO (and GMRS-V2 comparison)"
+    manufacturer: "BTECH (BaoFeng Tech)"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/btech_gmrs_pro.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "baofengtech.com official GMRS-PRO & GMRS-V2 user manuals PDF"
+      - "BTECH support knowledge base & BTECH Programmer iOS/Android app docs"
+    must_cover:
+      - "Bluetooth app programming (no cable required), GPS location sharing, SMS/text messaging over GMRS data burst, IP67 waterproofing"
+      - "Built-in compass, offline maps in app, firmware update workflow"
+      - "Full menu settings, repeater channels, CTCSS/DCS, squelch, power levels, bandwidth"
+      - "Key differences vs BTECH GMRS-V2 (traditional cable-programmed, dual-watch, CHIRP-supported HT)"
+
+  - id: baofeng-uv5g-plus
+    title: "Baofeng UV-5G Plus (and UV-5X / UV-5G)"
+    manufacturer: "Baofeng"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/baofeng_uv5g_plus.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "baofengradio.com official UV-5G Plus user manual PDF"
+      - "Radioddity / Miklor / CHIRP documentation for UV-5G Plus"
+    must_cover:
+      - "Direct comparison to Baofeng UV-5R (why UV-5G Plus is legal for GMRS while UV-5R is not)"
+      - "Pre-programmed 30 GMRS channels (1-22 + 8 repeaters) + DIY/customizable channels up to 999 memories"
+      - "One-key frequency copy / wireless copy, USB-C battery charging, NOAA weather channels, AM airband/VHF/UHF scanning"
+      - "Complete menu settings, CHIRP programming steps, repeater CTCSS/DCS setup"
+
+  - id: radioddity-gm30-plus
+    title: "Radioddity GM-30 / GM-30 Plus"
+    manufacturer: "Radioddity"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/radioddity_gm30_plus.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "radioddity.com support page & GM-30 / GM-30 Plus manual PDF & CPS downloads"
+    must_cover:
+      - "Entry-level GMRS HT with USB-C charging, NOAA weather, DIY repeater channels (Ch 31-54 on GM-30; expanded on Plus)"
+      - "Complete menu list, tone configuration, power & bandwidth settings, scan modes"
+      - "CPS programming software & CHIRP compatibility, quirks/limitations"
+
+  - id: tidradio-tdh3-tdh8-gmrs
+    title: "Tidradio TD-H3 GMRS & TD-H8 GMRS"
+    manufacturer: "Tidradio"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/tidradio_tdh3_tdh8_gmrs.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "tidradio.com official TD-H3 GMRS & TD-H8 GMRS manuals PDF"
+      - "Odmaster app documentation & CHIRP support notes"
+    must_cover:
+      - "Bluetooth wireless programming via Odmaster app (and direct USB-C programming on TD-H3)"
+      - "Comparison between compact TD-H3 GMRS (5W) and higher-output TD-H8 GMRS"
+      - "Menu structure, repeater programming, CTCSS/DCS, NOAA weather, dual PTT"
+      - "Firmware modes note (GMRS locked vs unlocked legal warning under Part 95E)"
+
+  - id: rocky-talkie-5w-gmrs
+    title: "Rocky Talkie 5 Watt Radio (GMRS)"
+    manufacturer: "Rocky Talkie"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/rocky_talkie_5w_gmrs.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "rockytalkie.com official 5 Watt Radio user manual PDF & FAQ/support articles"
+    must_cover:
+      - "Backcountry/rugged design (IP67 waterproof, cold-weather battery performance, shatterproof LED screen)"
+      - "Simplified front-panel controls (no PC software required), 128 channels including preconfigured repeater channels"
+      - "Privacy codes (CTCSS/DCS mapping chart to standard tones), dual-channel watch, Hi/Lo power toggle, NOAA weather"
+      - "Tradeoffs vs full-keypad programmable HTs (no split tones or custom frequencies beyond GMRS set)"
+
+  - id: midland-gxt1000vp4-gxt67
+    title: "Midland GXT1000VP4 & GXT67 GMRS Pro"
+    manufacturer: "Midland"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/midland_gxt1000vp4_gxt67.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "midlandusa.com official GXT1000VP4 & GXT67 Pro owner's manuals PDF"
+    must_cover:
+      - "GXT1000VP4: classic consumer GMRS HT, fixed antenna, NO repeater capability, Midland's 'extra channels 23-50' explained (just Ch 1-22 with preset privacy codes!)"
+      - "GXT67 GMRS Pro: true 5W heavy-duty IP67 repeater-capable Midland handheld"
+      - "Midland privacy code-to-Hz CTCSS/DCS translation table (crucial for talking between Midland and Wouxun/Baofeng/BTECH)"
+      - "Marketing range claims ('36 miles!') vs real-world UHF physics"
+
+  - id: rugged-radios-gmr2-plus
+    title: "Rugged Radios GMR2 Plus"
+    manufacturer: "Rugged Radios"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/rugged_radios_gmr2_plus.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "ruggedradios.com official GMR2 Plus manual PDF & RT Systems programming guides"
+    must_cover:
+      - "Popular off-road / UTV / motorsports handheld, repeater-capable, 2-pin headset/helmet kit compatibility"
+      - "Power output (~2W-3W class vs 5W HTs — verify exact official spec), removable antenna, battery life"
+      - "Front-panel operation, privacy tones, repeater channels, compatibility with Rugged mobile/intercom systems"
+
+  - id: wouxun-kgs88g
+    title: "Wouxun KG-S88G (Compact Superheterodyne GMRS HT)"
+    manufacturer: "Wouxun"
+    radio_class: "handheld_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/handhelds"
+    target_path: "data/curated/radios/handhelds/wouxun_kgs88g.md"
+    status: "pending"
+    priority: "P2"
+    suggested_sources:
+      - "BuyTwoWayRadios.com official KG-S88G manual PDF & Wouxun CPS documentation"
+    must_cover:
+      - "Compact IP67 waterproof superheterodyne GMRS handheld, 5W power, USB-C charging"
+      - "Full menu settings, repeater channel setup, split CTCSS/DCS tones, NOAA weather, backlit display"
+      - "Comparison to KG-935G Plus and Rocky Talkie 5W"
+
+  # =========================================================================
+  # TOP 5 MOST COMMON TRUCK / MOBILE GMRS RADIOS
+  # =========================================================================
+  - id: midland-mxt275
+    title: "Midland MXT275 MicroMobile (15W)"
+    manufacturer: "Midland"
+    radio_class: "mobile_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/mobiles"
+    target_path: "data/curated/radios/mobiles/midland_mxt275.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "midlandusa.com official MXT275 owner's manual PDF & MicroMobile antenna guides"
+    must_cover:
+      - "15W TX power, fully integrated control microphone (base unit hides under seat/dash)"
+      - "Narrowband-only limitation on older hardware revisions vs newer USB-C/narrow+wide revisions (verify exact revision details!)"
+      - "Repeater channels (15R-22R), split-tone capability (verify by revision), privacy codes chart"
+      - "Included mag-mount antenna vs Ghost/6dB NMO antenna upgrades, 12V wiring & fuse specs"
+
+  - id: midland-mxt575
+    title: "Midland MXT575 MicroMobile (50W)"
+    manufacturer: "Midland"
+    radio_class: "mobile_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/mobiles"
+    target_path: "data/curated/radios/mobiles/midland_mxt575.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "midlandusa.com official MXT575 owner's manual PDF & installation guide"
+    must_cover:
+      - "Full 50W legal GMRS maximum power in hidden-mount chassis with all controls on handheld mic"
+      - "Wideband & narrowband support, split CTCSS/DCS tones, NOAA weather, USB-C fast charging port"
+      - "High current draw (~10-12A TX) — why direct-to-battery fused wiring (NOT cigarette lighter socket!) is required"
+      - "Heat dissipation / mounting ventilation, external speaker jack, recommended NMO antennas"
+
+  - id: wouxun-kg1000g-plus
+    title: "Wouxun KG-1000G Plus (50W Base/Mobile)"
+    manufacturer: "Wouxun"
+    radio_class: "mobile_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/mobiles"
+    target_path: "data/curated/radios/mobiles/wouxun_kg1000g_plus.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "BuyTwoWayRadios.com official KG-1000G Plus manual PDF, Wouxun CPS, & programming guides"
+    must_cover:
+      - "50W GMRS mobile/base powerhouse, detachable faceplate, true dual-receive, superheterodyne receiver"
+      - "Cross-band / same-band repeater capability notes, wide scanner receive coverage (VHF/UHF/Airband/FM)"
+      - "Full menu reference, custom repeater programming, split CTCSS/DCS, simulcast/twin-unit repeater linking"
+      - "Wouxun CPS & CHIRP support, cooling fan & thermal management, 12V wiring & SO-239 antenna installation"
+
+  - id: btech-gmrs-50v2
+    title: "BTECH GMRS-50V2 (50W Mobile)"
+    manufacturer: "BTECH (BaoFeng Tech)"
+    radio_class: "mobile_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/mobiles"
+    target_path: "data/curated/radios/mobiles/btech_gmrs_50v2.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "baofengtech.com official GMRS-50V2 user manual PDF & CHIRP documentation"
+    must_cover:
+      - "50W high / 25W med / 10W low (verify exact tiers), 200+ customizable channels, wide/narrowband, split tones"
+      - "Full keypad on microphone, dual-watch, NOAA weather scan, VHF/UHF receive monitoring"
+      - "Complete menu settings, repeater programming, CHIRP & BTECH software setup"
+      - "12V power draw, mounting bracket, SO-239 antenna hookup, comparison to MXT575 & KG-1000G Plus"
+
+  - id: rugged-radios-gmr45
+    title: "Rugged Radios GMR45 (45W Mobile — plus Midland MXT500 & Radioddity DB40-G notes)"
+    manufacturer: "Rugged Radios"
+    radio_class: "mobile_gmrs"
+    fcc_part: "Part 95E (GMRS)"
+    category: "radios/mobiles"
+    target_path: "data/curated/radios/mobiles/rugged_radios_gmr45.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "ruggedradios.com official GMR45 manual PDF, RT Systems, & Rugged intercom wiring guides"
+      - "midlandusa.com (MXT500 IP66 waterproof reference) & radioddity.com (DB20-G / DB40-G reference)"
+    must_cover:
+      - "45W off-road / overland / UTV standard mobile GMRS radio"
+      - "Intercom integration, weather resistance, pre-programmed channels & repeater banks"
+      - "Front-panel operation, privacy codes, CHIRP / RT Systems programming, external antenna & 12V wiring"
+      - "Brief comparison sidebar with Midland MXT500 (50W IP66 waterproof) and Radioddity DB40-G / DB20-G"
+
+# ===========================================================================
+# GENERAL RF ENGINEERING, STANDARDS, REPEATERS, ANTENNAS & OPERATIONS
+# ===========================================================================
+knowledge_topics:
+  - id: rf-propagation-range-vs-penetration
+    title: "RF Propagation: Range vs. Wall Penetration, Bands, Power, & Settings"
+    category: "rf_fundamentals"
+    target_path: "data/curated/rf_fundamentals/propagation_range_vs_penetration.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "ARRL Handbook / ARRL Antenna Book RF propagation fundamentals"
+      - "FCC / NTIA UHF & VHF propagation references"
+    must_cover:
+      - "Why UHF (462-467 MHz, ~65 cm wavelength) penetrates buildings/steel/urban walls better than VHF (136-174 MHz, ~2 m wavelength), while VHF diffracts better over open hills/foliage"
+      - "Bandwidth setting: Wideband (25 kHz / ±5 kHz deviation) vs Narrowband (12.5 kHz / ±2.5 kHz deviation) — audio loudness, SNR, weak-signal intelligibility, and legal channel restrictions"
+      - "Transmit power math: dBm, inverse-square law, why 5W -> 50W is +10 dB (not 10x range!), diminishing returns vs battery heat"
+      - "Line-of-sight & radio horizon formula (d_miles ≈ 1.41 * (sqrt(h1_ft) + sqrt(h2_ft))), Fresnel zone clearance, knife-edge diffraction"
+      - "Antenna gain tradeoffs: High-gain collinear (flat donut pattern -> farther over flat plains) vs Unity/1/4-wave (wider vertical lobe -> better in canyons, forests, multi-story buildings)"
+      - "Squelch (SQL), Monitor button (breaking squelch on weak signals), and receiver architecture (Superheterodyne vs Direct-Conversion SoC)"
+
+  - id: rf-modulation-tones-squelch
+    title: "FM Modulation, CTCSS, DCS, Bandwidth, and Receiver Settings"
+    category: "rf_fundamentals"
+    target_path: "data/curated/rf_fundamentals/modulation_tones_and_squelch.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "EIA/TIA-603 CTCSS/DCS standard tone tables"
+      - "ARRL / Radio-Electronics FM deviation & squelch technical references"
+    must_cover:
+      - "FM vs AM modulation (why GMRS/FRS use FM, capture effect, full-quieting signals)"
+      - "CTCSS (PL tones, 67.0–254.1 Hz, 38/50 standard tones) vs DCS (DPL digital codes, Normal vs Inverted)"
+      - "Mythbusting 'Privacy Codes': tones DO NOT encrypt transmissions and DO NOT prevent others from hearing you"
+      - "Cross-brand privacy code conversion table (Midland/Motorola 1-38/1-121 codes <-> exact Hz/DCS values)"
+      - "Squelch levels (0-9), Tail Elimination (STE), Busy Channel Lockout (BCLO), Time-Out Timer (TOT), VOX, Roger Beep"
+
+  - id: gmrs-frs-channel-chart
+    title: "GMRS & FRS Official Channel Chart, Power Limits, and Bandwidth Rules"
+    category: "gmrs_frs_standards"
+    target_path: "data/curated/gmrs_frs_standards/gmrs_frs_channel_chart.md"
+    status: "verified"
+    priority: "P0"
+    suggested_sources:
+      - "47 CFR Part 95 Subpart E (GMRS) & Subpart B (FRS) — ecfr.gov"
+    must_cover:
+      - "All 22 shared simplex channels (462 & 467 MHz) + 8 repeater input channels (467.550–467.725 MHz)"
+      - "Exact legal max ERP wattage for FRS vs GMRS on Ch 1-7, Ch 8-14, Ch 15-22, and Repeaters"
+      - "Exact legal max bandwidth (12.5 kHz vs 20/25 kHz) per channel group"
+      - "Seed reference document included as gold-standard formatting example"
+
+  - id: fcc-part95-gmrs-vs-frs-vs-other
+    title: "FCC Part 95 Rules: GMRS vs FRS vs MURS vs CB vs Amateur (Part 97)"
+    category: "gmrs_frs_standards"
+    target_path: "data/curated/gmrs_frs_standards/fcc_part95_and_service_comparison.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "eCFR Title 47 Part 95 Subpart E (§95.1701–§95.1799) & Subpart B (§95.501–§95.599)"
+      - "FCC ULS GMRS licensing guidance (fcc.gov)"
+    must_cover:
+      - "GMRS licensing process (FRN, FCC ULS, $35 for 10 years, no exam, immediate family coverage definition under §95.1705)"
+      - "Station Identification rules (callsign every 15 minutes and at end of transmission)"
+      - "Type acceptance rules (why Part 97 ham radios like UV-5R cannot legally transmit on GMRS/FRS; removable antennas allowed on GMRS, forbidden on FRS)"
+      - "Data / GPS / text messaging rules on GMRS (1-second burst limits under §95.1731/§95.1787)"
+      - "Comparison matrix: FRS vs GMRS vs MURS (VHF 2W) vs CB (27 MHz AM/SSB/FM) vs Amateur Radio"
+
+  - id: repeaters-complete-guide
+    title: "GMRS Repeaters: Architecture, Programming, Offsets, Etiquette & Linking"
+    category: "repeaters"
+    target_path: "data/curated/repeaters/gmrs_repeaters_guide.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "MyGMRS.com FAQ, etiquette, & repeater directory guides"
+      - "RepeaterBook.com & BuyTwoWayRadios / NotARubicon / BetterSafeRadio repeater technical articles"
+      - "47 CFR §95.1733 & FCC guidance on GMRS repeater linking"
+    must_cover:
+      - "How a repeater works: TX input (467 MHz) -> duplexer -> receiver -> controller -> transmitter -> RX output (462 MHz) simultaneously"
+      - "+5.000 MHz standard GMRS offset on channels 15-22 (15R-22R)"
+      - "Programming simplex vs repeater channels: RX freq, TX freq (or +5 MHz offset), RX tone vs TX tone (including split tones)"
+      - "Repeater courtesy beep, hang/tail time, timeout timer (TOT), CW/voice ID, 'kerchunking' (why not to do it)"
+      - "Open vs Closed/Permission repeaters on MyGMRS.com, Travel Tone (462.675 MHz / Ch 20 / 141.3 Hz)"
+      - "Current FCC regulatory stance on internet/VoIP linked GMRS repeaters"
+      - "Setting up a home/portable GMRS repeater (duplexer cavity tuning, antenna separation, coax shielding)"
+
+  - id: antennas-coax-swr-truck-installs
+    title: "Antennas, Coax, SWR Tuning, and Truck/Mobile GMRS Installations"
+    category: "antennas_and_installs"
+    target_path: "data/curated/antennas_and_installs/antennas_coax_and_truck_installs.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "ARRL Antenna Book (ground planes, SWR, feedline attenuation at 462 MHz)"
+      - "Midland, Laird, Larsen, Comet, & Tram UHF/GMRS mobile antenna spec sheets"
+      - "Times Microwave LMR coax attenuation charts (at 450-500 MHz)"
+    must_cover:
+      - "Handheld antennas: stock rubber duck vs 1/4-wave (~6 in) vs 1/2-wave whip (~15-16 in), tiger tail / counterpoise, SMA-M vs SMA-F vs BNC adapters"
+      - "Mobile/truck antennas: 1/4-wave unity (~6 in / 0 dBd / 2.15 dBi), 5/8-wave (~3 dB), collinear (~6 dB Ghost vs tall whip) — matching gain to terrain (mountains vs plains)"
+      - "Ground plane physics: center-roof NMO mount (gold standard) vs hood/ditch bracket vs bed rail vs glass/fiberglass (NGP no-ground-plane antennas)"
+      - "SWR (Standing Wave Ratio) explained: safe values (<1.5:1 ideal, <2.0:1 acceptable, >3.0:1 danger to finals), using a NanoVNA or UHF SWR meter"
+      - "Coax loss at 462 MHz: RG-58 vs RG-8X vs LMR-240 vs LMR-400 (dB loss per 100 ft — critical for base stations!)"
+      - "Connector types: NMO, PL-259/SO-239, N-type, SMA-Male/Female, BNC"
+      - "Truck 12V electrical installation: wire gauge for 15W vs 50W, fusing BOTH positive and negative (or positive near battery + chassis ground debate), avoiding alternator whine & RF feedback"
+      - "RF Exposure / MPE safety distances for 5W HTs vs 50W mobiles (FCC OET Bulletin 65)"
+
+  - id: programming-chirp-and-field-ops
+    title: "Radio Programming (CHIRP/CPS), Channel Banks, and Field Operations"
+    category: "programming_and_ops"
+    target_path: "data/curated/programming_and_ops/programming_and_field_ops.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "CHIRP Wiki (chirp.danplanet.com)"
+      - "RT Systems & OEM CPS manuals"
+      - "FEMA / AUXCOMM / GMRS field operations guides"
+    must_cover:
+      - "CHIRP workflow: always 'Download From Radio' first (NEVER flash another radio's raw .img directly!), CSV import/export, firmware version mismatches"
+      - "Programming cables: FTDI chipsets vs Prolific PL2303 counterfeits, K1 (Kenwood 2-pin) seating tightly, Linux dialout permissions / Windows COM ports"
+      - "Channel bank design best practices: Ch 1-22 simplex, Ch 23-30 open repeaters, local repeaters with labels, NOAA weather, scan-skip lists"
+      - "Standardizing a family, group, or convoy CSV template across different radio brands (Wouxun, Baofeng, BTECH, Midland)"
+
+  - id: dc-electrical-power-and-batteries
+    title: "DC Electrical Fundamentals, Power Systems, Batteries & Voltage Drop"
+    category: "electrical_and_hardware"
+    target_path: "data/curated/electrical_and_hardware/dc_electrical_power_and_batteries.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "ARRL Handbook — Electrical Fundamentals & Power Supplies chapters"
+      - "Powerwerx / Anderson Powerpole wiring & AWG voltage drop charts"
+      - "LiFePO4 & Li-Ion battery technical spec sheets (Bioenno, Dakota Lithium)"
+    must_cover:
+      - "Ohm's Law (V = I * R) and Power Law (P = V * I) with worked radio examples (e.g., 50W RF output at ~50% PA efficiency draws ~10-12A at 13.8V DC)"
+      - "DC voltage drop math and wire gauge (AWG) sizing table by cable length (round-trip!) for 5A, 15A, and 25A truck & base installs — why thin wire or cigarette lighter sockets cause TX reboot/distortion"
+      - "Duty cycle & battery runtime calculations (5/5/90 TX/RX/Standby formula for handheld Li-Ion mAh packs and base/truck LiFePO4 Ah banks)"
+      - "Battery chemistries compared: Li-Ion vs NiMH vs LiFePO4 vs AGM/Lead-Acid (cold-weather behavior, discharge curves, storage voltage, charging safety)"
+      - "Bench power supplies: Linear (Astron) vs Switching (Samlex/Mean Well) — why cheap switching PSUs, USB-C chargers, and solar MPPT controllers create S9 RFI hash"
+      - "Fusing best practices (fuse sizing, placing fuse within 6-12 inches of battery positive, negative lead fusing considerations) and Anderson Powerpole standard polarity"
+
+  - id: radio-hardware-architecture-and-diagnostics
+    title: "Radio Hardware Architecture, Receivers, Harmonic Purity & Test Gear"
+    category: "electrical_and_hardware"
+    target_path: "data/curated/electrical_and_hardware/radio_hardware_architecture_and_diagnostics.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "ARRL Handbook — Transceiver Architecture & RF Test Equipment"
+      - "Miklor / BetterSafeRadio / BuyTwoWayRadios technical receiver comparisons"
+      - "NanoVNA & TinySA official documentation"
+    must_cover:
+      - "Receiver architecture deep dive: Superheterodyne (IF stages, crystal/ceramic selectivity filters) vs Direct-Conversion System-on-Chip (RDA1846, BK4819)"
+      - "Front-end overload / desense explained: why budget SoC HTs go deaf near FM broadcast towers, pagers, or another nearby transmitting radio"
+      - "Transmitter chain: PA finals, low-pass harmonic filters, why cheap radios fail FCC spurious emissions on 2nd/3rd harmonics, and why transmitting without an antenna/dummy load destroys finals"
+      - "Essential test gear for radio techs: 50-ohm dummy load, UHF SWR/wattmeter, NanoVNA (measuring antenna resonance & coax faults), and TinySA (checking harmonic purity & hunting RFI)"
+      - "Audio & accessory connector pinouts: Kenwood K1 2-pin vs Motorola M1 vs Midland 2-pin vs RJ45 mobile mics, external speakers, PTT headsets"
+      - "Ingress Protection ratings explained (IP54 vs IP66 vs IP67) and thermal management for 50W mobile radios"
+
+  - id: firmware-programming-and-compliance
+    title: "Radio Firmware, Updates, Hardware Revisions & Part 95E Modification Rules"
+    category: "programming_and_ops"
+    target_path: "data/curated/programming_and_ops/firmware_programming_and_compliance.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "CHIRP Wiki & official OEM firmware release notes (BTECH, Wouxun, Tidradio, Baofeng, Midland)"
+      - "47 CFR §95.335 & §95.1761 (GMRS certification & modification restrictions) — ecfr.gov"
+    must_cover:
+      - "Checking exact hardware revision and firmware version before flashing or reading via CHIRP/CPS"
+      - "Safe firmware update workflow (USB-C vs programming cable, battery level checks, brick prevention & recovery)"
+      - "Locked Part 95E GMRS firmware vs 'Unlocked' / MARS-mod / custom firmware (e.g., Tidradio TD-H3/H8 modes, Quansheng/Baofeng unlocks): what technically changes"
+      - "Legal & technical consequences of unlocking: voiding FCC Part 95E type acceptance, transmitting outside certified band-pass/low-pass filter design causing illegal harmonic splatter"
+      - "Deep software & driver troubleshooting: FTDI vs counterfeit Prolific chips, CHIRP nightly builds, Windows COM ports, Linux udev/dialout, macOS USB-serial"
+
+  - id: on-air-etiquette-and-operating-procedure
+    title: "Radio Etiquette, Operating Procedure & On-Air Best Practices"
+    category: "programming_and_ops"
+    target_path: "data/curated/programming_and_ops/on_air_etiquette_and_operating_procedure.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "MyGMRS.com Operating Etiquette & New User Guides"
+      - "ARRL / AUXCOMM / FEMA NIMS Plain-Language Communications Guidelines"
+    must_cover:
+      - "How to make your first call cleanly on simplex vs a GMRS repeater (listening first, '<Callsign> monitoring', '<Callsign> testing', '<Callsign> clear')"
+      - "Legal FCC callsign identification woven naturally into conversation (every 15 minutes and at the end of a series of transmissions)"
+      - "Microphone technique: holding mic 2-3 inches away, talking across rather than directly into the element, pressing PTT and pausing 0.5-1 second before speaking so repeaters don't clip the first syllable"
+      - "Repeater etiquette: waiting for courtesy beep/tail, leaving 2-3 second pauses between overs for break-ins/emergencies, never kerchunking, respecting repeater Time-Out Timers (TOT), checking into local GMRS nets"
+      - "Plain English vs 10-codes / Q-codes (why GMRS and NIMS emergency comms strictly prefer plain language over CB 10-codes)"
+      - "ITU phonetic alphabet, readability/strength signal reports, trail/overlanding convoy & spotter etiquette, and handling jammers/lids ('never feed the trolls')"
+
+  - id: fcc-part95-edge-cases-and-cross-border
+    title: "FCC Part 95 Deep Dive: Legal Edge Cases, Prohibited Uses & Cross-Border Rules"
+    category: "gmrs_frs_standards"
+    target_path: "data/curated/gmrs_frs_standards/fcc_part95_edge_cases_and_cross_border.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "eCFR Title 47 Part 95 Subpart A (General Rules) & Subpart E (GMRS §§95.1701-95.1799)"
+      - "ISED Canada RSS-210 / GMRS regulations (ised-isde.canada.ca)"
+    must_cover:
+      - "Exact legal definition of 'immediate family' under 47 CFR §95.1705 (spouse, children, grandchildren, stepchildren, parents, grandparents, stepparents, siblings, aunts, uncles, nieces, nephews, in-laws — why friends, cousins, and coworkers are NOT covered)"
+      - "Prohibited transmissions (§95.333 / §95.1733): encryption/scrambling, music, one-way broadcasting, profanity/obscenity, continuous carrier, willful interference, false distress signals"
+      - "Business/commercial use rules (individual family license vs grandfathered non-individual licenses)"
+      - "Antenna height limits (200 ft / FAA airport proximity slope rules under Part 17) and base/repeater station rules"
+      - "Emergency communications exception reality check (§95.1731 / §97.403): what immediate protection of life or property actually permits vs common internet myths"
+      - "Cross-border travel rules: Canada ISED GMRS rules (2W max, fixed antenna only, NO repeaters, license-exempt) and Mexico restrictions (do NOT assume US GMRS radios are legal abroad)"
+
+  - id: rfi-noise-hunting-and-troubleshooting
+    title: "RFI / Noise Hunting, Vehicle Interference & Field Troubleshooting Playbooks"
+    category: "troubleshooting"
+    target_path: "data/curated/troubleshooting/rfi_noise_hunting_and_troubleshooting.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "K0BG (Alan Applegate) Mobile Radio Wiring, Bonding & RFI Bible (k0bg.com)"
+      - "ARRL RFI Book & Fair-Rite ferrite material specs (Mix 31 vs Mix 43)"
+    must_cover:
+      - "Truck/overland interference hunting: isolating LED lightbar RFI (huge UHF/VHF killer!), alternator whine, fuel pump hash, ignition noise, and noisy 12V USB-C chargers"
+      - "Ferrite chokes & common-mode suppression: Fair-Rite Mix 31 vs Mix 43 at UHF/VHF vs HF, snap-on chokes on power leads and LED harness cables, chassis bonding straps"
+      - "Diagnostic playbook 1: 'I can hear them clearly, why can't they hear me?' (50W mobile vs 5W HT 'alligator' asymmetry, TX CTCSS mismatch, wrong repeater offset, dead coax/high SWR)"
+      - "Diagnostic playbook 2: 'Audio is muffled, clipped, or quiet' (Wideband 25 kHz vs Narrowband 12.5 kHz mismatch, mic gain, holding mic too close)"
+      - "Diagnostic playbook 3: 'Radio receives static or drops out constantly' (squelch too low, direct-conversion front-end overload, bad ground plane, loose SMA/PL-259 connector)"
+      - "Diagnostic playbook 4: 'Repeater won't open' (verify RX/TX frequencies, +5 MHz offset direction, TX CTCSS/DCS tone, split tone, distance/terrain line-of-sight)"
+
+  - id: home-base-stations-lightning-and-emergency-comms
+    title: "Home GMRS Base Stations, Lightning Grounding, NOAA Weather & Emergency Comms"
+    category: "antennas_and_installs"
+    target_path: "data/curated/antennas_and_installs/home_base_stations_lightning_and_emergency_comms.md"
+    status: "pending"
+    priority: "P1"
+    suggested_sources:
+      - "ARRL Grounding and Bonding for the Radio Amateur (NEC Article 810)"
+      - "NOAA Weather Radio (weather.gov/nwr) frequency & SAME alert documentation"
+      - "FEMA / AUXCOMM PACE Emergency Communications Planning Guides"
+    must_cover:
+      - "Home base station architecture: 50W mobile + 13.8V power supply (or LiFePO4 battery backup) + low-loss LMR-400 coax + elevated base antenna (Ed Fong DBJ-GMRS, Tram 1486, Comet GP-6)"
+      - "Antenna elevation & feedline math: why getting the antenna above the roofline beats adding watts, and calculating LMR-400 vs RG-8X coax loss at 462 MHz"
+      - "Lightning protection & electrical safety: coax surge arrestors (PolyPhaser / gas discharge tube) at building entry, mast grounding, NEC Article 810 single-point bonding to the home electrical ground rod (why isolated ground rods are dangerous!)"
+      - "NOAA Weather Radio: all 7 standard frequencies (162.400, 162.425, 162.450, 162.475, 162.500, 162.525, 162.550 MHz), 1050 Hz alert tone vs SAME county alerts"
+      - "Family & neighborhood disaster comms plan: PACE plan, Primary/Alternate simplex & local repeater channels, scheduled battery-saving check-in windows (e.g., top of the hour), laminated offline channel card, practical surge/EMP storage realities"
+
+  - id: frequency-and-channel-selection-guide
+    title: "Frequency & Channel Selection Guide: Choosing the Right Band and GMRS Channel"
+    category: "gmrs_frs_standards"
+    target_path: "data/curated/gmrs_frs_standards/frequency_and_channel_selection_guide.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "47 CFR Part 95 Subparts B, E, & J (FRS, GMRS, MURS) — ecfr.gov"
+      - "ARRL VHF/UHF Band & Propagation Reference"
+      - "MyGMRS / Overlanding & Field Comms Best Practices"
+    must_cover:
+      - "Cross-band frequency guide (where wavelength changes physics): CB (27 MHz) vs VHF/MURS/2m (136-174 MHz) vs UHF/GMRS/FRS/70cm (400-470 MHz) vs 915 MHz/2.4 GHz — terrain, foliage, buildings, and antenna size tradeoffs"
+      - "Within-GMRS reality check: why 462.550 MHz vs 467.7125 MHz have virtually identical propagation (~65 cm wavelength), so channel choice is driven by legal power limits, bandwidth, and repeater sharing rather than frequency physics"
+      - "Scenario-to-GMRS-channel decision matrix: Ch 1-7 (5W simplex, hiking/camp/FRS interop without hitting repeaters), Ch 8-14 (0.5W handheld-only short range, trailer spotting, kids, battery saving), Ch 15-22 (50W truck/base simplex — listen first for local repeaters!), Ch 23-30 / 15R-22R (50W repeaters for 15-60+ mile valleys/mountains)"
+      - "Informal & emergency conventions: Ch 20 (462.675 MHz / 141.3 Hz Travel Tone), Ch 16 (common 4x4/overland trail convention), Ch 19 (highway), Ch 1-7 with NO CTCSS/DCS tone for emergency monitoring"
+      - "Bandwidth & tone pairing checklist when mixing GMRS HTs, 50W truck mobiles, and blister-pack FRS radios"
+
+  - id: offline-repeater-discovery-and-field-recovery
+    title: "Offline Repeater Discovery, Blind Field Programming & Dead-Zone Recovery Playbook"
+    category: "repeaters"
+    target_path: "data/curated/repeaters/offline_repeater_discovery_and_field_recovery.md"
+    status: "pending"
+    priority: "P0"
+    suggested_sources:
+      - "MyGMRS.com / RepeaterBook Offline Export & Field Guides"
+      - "Radio manual front-panel programming references (Wouxun, Baofeng, BTECH, Midland)"
+      - "Search & Rescue / Backcountry RF Emergency Field Tactics"
+    must_cover:
+      - "Finding repeaters blind with ZERO cell signal or internet: scanning Ch 15-22 (462.550-462.725 MHz) for repeater hang-tails, courtesy beeps, and periodic CW/voice IDs"
+      - "Using CTCSS/DCS Tone Scan on an active repeater output to discover the receive/access tone without a directory"
+      - "Trying universal Travel Tone (Ch 20R / 462.675 RX / 467.675 TX / 141.3 Hz CTCSS) and polite voice-ID test calls (never silent kerchunking!)"
+      - "Front-panel-only emergency programming workflow (no laptop, no CHIRP, no cable): setting RX/TX offset (+5 MHz), TX tone, clearing RX tone, switching Wide/Narrow, and factory-reset recovery if a radio gets misconfigured"
+      - "Dead-zone & stranded recovery playbook: disabling RX CTCSS/DCS so you hear EVERY transmission on a channel, holding the Monitor button to pull weak signals through squelch, exiting a metal vehicle cab (Faraday effect) when using an HT, moving to a ridge/high ground, knife-edge diffraction aiming, improvised 1/4-wave counterpoise ('tiger tail'), and battery-saving scheduled emergency call windows (e.g., 3 minutes at the top of every hour)"
+      - "Pre-trip offline prep: exporting local & corridor repeaters via scripts/import_repeaters_csv.py so the local Ollama RAG knows exact repeaters by city, county, and highway"
+
+

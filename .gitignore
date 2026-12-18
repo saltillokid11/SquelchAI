@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment
+.env
+
+# Raw large downloads (keep READMEs & .gitkeep)
+data/raw/**/*.pdf
+data/raw/**/*.html
+data/raw/**/*.zip
+
+# Generated RAG artifacts (rebuildable from data/curated/)
+data/processed/
+data/chroma_db/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
