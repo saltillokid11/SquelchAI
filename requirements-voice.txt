@@ -1,0 +1,5 @@
+# Local offline Speech-to-Text (4x faster than vanilla Whisper on CPU via CTranslate2 int8)
+faster-whisper>=1.1.0
+
+# Optional neural offline Text-to-Speech (uncomment if you want Piper neural voice instead of spd-say)
+# piper-tts>=1.2.0

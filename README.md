@@ -133,6 +133,10 @@ python3 scripts/query_rag.py "What is the max power on GMRS channel 12 vs channe
 # Filter to a specific radio or category
 python3 scripts/query_rag.py --radio "Baofeng UV-5R" "How do I set a +5 MHz repeater offset?"
 python3 scripts/query_rag.py --category repeaters "Explain the 141.3 Hz travel tone"
+
+# Or talk hands-free with local Whisper Speech-to-Text (see docs/VOICE_COPILOT.md)
+pip install -r requirements-voice.txt
+python3 scripts/voice_copilot.py --speak
 ```
 
 ---
@@ -193,7 +197,8 @@ squelchai/
     ├── extract_pdf.py               # Convert PDF manuals to Markdown
     ├── import_repeaters_csv.py      # Import MyGMRS/RepeaterBook/CHIRP repeater CSVs
     ├── chunk_and_index.py           # Heading & table-aware chunker -> Ollama -> ChromaDB
-    └── query_rag.py                 # Offline CLI & interactive RAG assistant
+    ├── query_rag.py                 # Offline CLI & interactive RAG assistant
+    └── voice_copilot.py             # Offline Push-to-Talk Voice Copilot (Whisper STT + TTS)
 ```
 
 ---
